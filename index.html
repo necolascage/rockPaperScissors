@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getComputerChoice(){
+            let computerChoice = (Math.random());
+            if (computerChoice >= .6666666 ) {
+                return 'scissor';
+            }
+
+             else if (computerChoice < .6666666 && computerChoice >= .33333) {
+                return 'paper';
+            }
+
+            else {
+                return 'rock';
+            }
+        }
+        let computerPlay = getComputerChoice();
+
+        function getHumanChoice(){
+        let humanChoice = prompt ('Choose rock, paper or scissor',  );
+        return (humanChoice.toLowerCase());
+            }
+
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound (computerPlay, humanChoice) {
+            if (computerPlay === humanChoice){
+                return 'tie';
+                }
+            
+            else if (computerPlay === 'scissor' && (humanChoice == 'paper')){
+                return 'robotWin';
+                
+            }
+
+            else if (computerPlay === 'rock' && (humanChoice == 'scissor')){
+                return 'robotWin';
+            }
+
+            else if (computerPlay === 'paper' && (humanChoice == 'rock')){
+                return 'robotWin';
+            }
+
+            else{
+                return 'humanWin';                
+            }
+        }
+
+        function playGame(){
+            for (let i = 0; i<5; i++) {
+                const humanSelection = getHumanChoice();
+                const computerSelection = getComputerChoice();
+                
+                let roundResult = playRound(computerSelection, humanSelection);
+
+                if (roundResult === 'robotWin'){
+                    computerScore++; 
+                }
+                else if (roundResult === 'tie'){
+                }
+                else{
+                    humanScore++;
+                }
+
+                console.log ('Round' , i + 1);
+                console.log ('Human chose:' , humanSelection);
+                console.log ('Computer chose:' , computerSelection);
+                console.log('Result:' , roundResult);
+                console.log('Current Score - Human:', humanScore, 'Computer:', computerScore);
+                console.log('---');
+            }
+        }
+
+        playGame();
+        console.log('Final Score')
+        console.log('Humans' , humanScore);
+        console.log('Robots' , computerScore);
+
+        if (humanScore > computerScore){
+            console.log('The Human spirit triumphs over metal brains');
+        }
+        else if (computerScore > humanScore){
+            console.log('The precision of bits and circuits beat humanity today')
+        }
+        else {
+            console.log('A tie! Honor is shared between human and machine');
+    }
+
+
+    </script>
+
+</body>
+</html>
