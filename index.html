@@ -6,11 +6,23 @@
     <title>Document</title>
 </head>
 <body>
+    <div id="options">
+        <h1>Choose rock paper or scissors</h1>
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissors">Scissors</button>
+    </div>
+    <div id="results">
+        <h2>The results are:</h2>
+        <ul>
+
+        </ul>
+    </div>
     <script>
         function getComputerChoice(){
             let computerChoice = (Math.random());
             if (computerChoice >= .6666666 ) {
-                return 'scissor';
+                return 'scissors';
             }
 
              else if (computerChoice < .6666666 && computerChoice >= .33333) {
@@ -22,26 +34,33 @@
             }
         }
         let computerPlay = getComputerChoice();
-
-        function getHumanChoice(){
+        
+        const rockClick = document.querySelector("rock");
+        const paperClick = document.querySelector("paper");
+        const scissorsClick = document.querySelector("scissors");
+        
+        /*function getHumanChoice(){
         let humanChoice = prompt ('Choose rock, paper or scissor',  );
         return (humanChoice.toLowerCase());
             }
-
+        */
         let humanScore = 0;
         let computerScore = 0;
+        let roundNum = 1;
+        const roundList = document.querySelector("ul");
+
 
         function playRound (computerPlay, humanChoice) {
             if (computerPlay === humanChoice){
                 return 'tie';
                 }
             
-            else if (computerPlay === 'scissor' && (humanChoice == 'paper')){
+            else if (computerPlay === 'scissors' && (humanChoice == 'paper')){
                 return 'robotWin';
                 
             }
 
-            else if (computerPlay === 'rock' && (humanChoice == 'scissor')){
+            else if (computerPlay === 'rock' && (humanChoice == 'scissors')){
                 return 'robotWin';
             }
 
@@ -54,7 +73,233 @@
             }
         }
 
-        function playGame(){
+
+        //rock button logic
+        rock.addEventListener("click",() =>{
+            let humanSelection = 'rock';
+            const computerSelection = getComputerChoice();
+
+            let roundResult = playRound(computerSelection, humanSelection);
+
+            if (roundResult === 'robotWin'){
+                computerScore++; 
+            }
+            else if (roundResult === 'tie'){
+            }
+            else{
+                humanScore++;
+            }
+            const round = document.createElement("li");
+            let winner = document.createElement("span");
+            winner.textContent = `Round Number ${roundNum++} ${roundResult} : Computer Score is: ${computerScore} Human Score is: ${humanScore}` ;
+            round.appendChild(winner);
+            roundList.appendChild(round);
+
+             //Adding DOM items based on results
+        if (computerScore === 3){
+                rock.setAttribute ("disabled", "disabled");
+                paper.setAttribute ("disabled", "disabled");
+                scissors.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The computers win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+                
+
+            }
+            else if (humanScore=== 3){
+                rock.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The humans win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+            }
+            
+        })
+        
+        //paper button logic
+
+        paper.addEventListener("click",() =>{
+            let humanSelection = 'paper';
+            const computerSelection = getComputerChoice();
+
+            let roundResult = playRound(computerSelection, humanSelection);
+
+            if (roundResult === 'robotWin'){
+                computerScore++; 
+            }
+            else if (roundResult === 'tie'){
+            }
+            else{
+                humanScore++;
+            }
+            const round = document.createElement("li");
+            let winner = document.createElement("span");
+            winner.textContent = `Round Number ${roundNum++} ${roundResult} : Computer Score is: ${computerScore} Human Score is: ${humanScore}` ;
+            round.appendChild(winner);
+            roundList.appendChild(round);
+            
+             //Adding DOM items based on results
+        if (computerScore === 3){
+                rock.setAttribute ("disabled", "disabled");
+                paper.setAttribute ("disabled", "disabled");
+                scissors.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The computers win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+                
+
+            }
+            else if (humanScore=== 3){
+                rock.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The humans win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+            }
+        })
+        
+        //scissors button logic
+        scissors.addEventListener("click",() =>{
+            let humanSelection = 'scissors';
+            const computerSelection = getComputerChoice();
+
+            let roundResult = playRound(computerSelection, humanSelection);
+
+            if (roundResult === 'robotWin'){
+                computerScore++; 
+            }
+            else if (roundResult === 'tie'){
+            }
+            else{
+                humanScore++;
+            }            const round = document.createElement("li");
+            let winner = document.createElement("span");
+            winner.textContent = `Round Number ${roundNum++} ${roundResult} : Computer Score is: ${computerScore} Human Score is: ${humanScore}` ;
+            round.appendChild(winner);
+            roundList.appendChild(round);
+
+             //Adding DOM items based on results
+        if (computerScore === 3){
+                rock.setAttribute ("disabled", "disabled");
+                paper.setAttribute ("disabled", "disabled");
+                scissors.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The computers win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+                
+
+            }
+            else if (humanScore=== 3){
+                rock.setAttribute ("disabled", "disabled");
+                const finalScore = document.createElement("h2");
+                finalScore.textContent = "The humans win!"
+                const results = document.getElementById("results");
+                const clearBtn = document.createElement("button");
+                clearBtn.textContent = "Play again";
+                results.appendChild(finalScore);
+                clearBtn.addEventListener("click", ()=>{
+                    roundList.innerHTML = "";
+                    results.removeChild(finalScore);
+                    results.removeChild(clearBtn);
+                    rock.removeAttribute ("disabled");
+                    paper.removeAttribute ("disabled");
+                    scissors.removeAttribute ("disabled");
+                    humanScore = 0;
+                    computerScore = 0;
+                    roundNum = 1;
+                    console.log(humanScore, computerScore, roundNum);
+                })
+                results.appendChild(clearBtn);
+            }
+            
+        })
+
+       
+
+            /*console.log('Humans' , humanScore);
+            console.log('Robots' , computerScore);
+        } )
+        */
+
+        /*function playGame(){
             for (let i = 0; i<5; i++) {
                 const humanSelection = getHumanChoice();
                 const computerSelection = getComputerChoice();
@@ -77,13 +322,13 @@
                 console.log('Current Score - Human:', humanScore, 'Computer:', computerScore);
                 console.log('---');
             }
-        }
+       
 
         playGame();
         console.log('Final Score')
         console.log('Humans' , humanScore);
         console.log('Robots' , computerScore);
-
+       
         if (humanScore > computerScore){
             console.log('The Human spirit triumphs over metal brains');
         }
@@ -93,7 +338,7 @@
         else {
             console.log('A tie! Honor is shared between human and machine');
     }
-
+ }*/
 
     </script>
 
